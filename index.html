@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Expense Tracker Pro</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-container">
+        <header>
+            <h1>Expense Tracker</h1>
+            <p>Manage your finances visually</p>
+        </header>
+
+        <main class="dashboard">
+            <!-- Left Column: Summary & Chart -->
+            <section class="overview-panel glass-card">
+                <div class="balance-container">
+                    <h2>Total Balance</h2>
+                    <h1 id="balance" class="balance-amount">₹0.00</h1>
+                </div>
+
+                <div class="inc-exp-container">
+                    <div class="summary-box income">
+                        <h4>Income</h4>
+                        <p id="money-plus" class="money plus">+₹0.00</p>
+                    </div>
+                    <div class="summary-box expense">
+                        <h4>Expense</h4>
+                        <p id="money-minus" class="money minus">-₹0.00</p>
+                    </div>
+                </div>
+
+                <div class="chart-container">
+                    <canvas id="expenseChart"></canvas>
+                </div>
+            </section>
+
+            <!-- Right Column: History & Form -->
+            <section class="interaction-panel">
+                <div class="glass-card history-container">
+                    <div class="history-header">
+                        <h3>Recent Transactions</h3>
+                        <button id="clear-all" class="btn-small">Clear All</button>
+                    </div>
+                    <ul id="list" class="list">
+                        <!-- Transactions will be inserted here -->
+                    </ul>
+                </div>
+
+                <div class="glass-card form-container">
+                    <h3>Add new transaction</h3>
+                    <form id="form">
+                        <div class="form-control">
+                            <label for="text">Description</label>
+                            <input type="text" id="text" placeholder="Enter description..." required autocomplete="off" />
+                        </div>
+                        <div class="form-control">
+                            <label for="amount">Amount <br>
+                                <small>(negative - expense, positive - income)</small>
+                            </label>
+                            <input type="number" id="amount" placeholder="Enter amount..." required step="0.01" />
+                        </div>
+                        <div class="form-control">
+                            <label for="date">Date</label>
+                            <input type="date" id="date" required />
+                        </div>
+                        <button class="btn">Add Transaction</button>
+                    </form>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
